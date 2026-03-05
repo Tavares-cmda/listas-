@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Lista de Convidados</title>
+
+<style>
+body{
+    font-family: Arial;
+    background-color: #f2f2f2;
+    text-align: center;
+}
+
+h1{
+    color: #333;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+li{
+    background: white;
+    margin: 5px auto;
+    width: 200px;
+    padding: 8px;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Lista de Convidados</h1>
+
+<h2>1. Convidados</h2>
+<ul id="listaConvidados"></ul>
+
+<h2>2. Nomes em Maiúsculo</h2>
+<ul id="listaMaiusculo"></ul>
+
+<h2>3. Nomes com mais de 5 letras</h2>
+<ul id="listaMaior5"></ul>
+
+<h2 id="contadorA"></h2>
+
+<script>
+
+let convidados = ["Ana","Bruno","Amanda","Carlos","Alessandro","Joao","Mariana"];
+
+let contadorA = 0;
+
+let lista1 = document.getElementById("listaConvidados");
+let lista2 = document.getElementById("listaMaiusculo");
+let lista3 = document.getElementById("listaMaior5");
+
+for(let i = 0; i < convidados.length; i++){
+
+    let nome = convidados[i];
+
+    // lista de convidados
+    let item1 = document.createElement("li");
+    item1.textContent = nome;
+    lista1.appendChild(item1);
+
+    // nomes em maiúsculo
+    let item2 = document.createElement("li");
+    item2.textContent = nome.toUpperCase();
+    lista2.appendChild(item2);
+
+    // nomes com mais de 5 letras
+    if(nome.length > 5){
+        let item3 = document.createElement("li");
+        item3.textContent = nome;
+        lista3.appendChild(item3);
+    }
+
+    // contar nomes que começam com A
+    if(nome.startsWith("A")){
+        contadorA++;
+    }
+}
+
+document.getElementById("contadorA").textContent =
+"Quantidade de nomes que começam com A: " + contadorA;
+
+</script>
+
+</body>
+</html>
